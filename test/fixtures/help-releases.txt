@@ -1,0 +1,11 @@
+Usage: mycli releases [options] [command]
+
+list and publish releases
+
+Options:
+  -h, --help               display help for command
+
+Commands:
+  list [options]           releases, newest first
+  publish [options] <id>   make a release live
+  help [command]           display help for command

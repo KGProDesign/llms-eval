@@ -1,0 +1,10 @@
+Usage: mycli deploy [options]
+
+upload a draft
+
+Options:
+  --prod            publish the release
+  --dir <dir>       folder to deploy (overrides the config
+                    file)
+  -m, --message <text>  note stored with the release
+  -h, --help        display help for command

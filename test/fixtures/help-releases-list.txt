@@ -1,0 +1,7 @@
+Usage: mycli releases list [options]
+
+releases, newest first
+
+Options:
+  --limit <n>   how many
+  -h, --help    display help for command

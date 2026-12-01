@@ -1,0 +1,15 @@
+Usage: mycli [options] [command]
+
+A made-up CLI for tests
+
+Options:
+  -V, --version         output the version number
+  --json                machine-readable output on stdout
+  -h, --help            display help for command
+
+Commands:
+  login [options]       sign in in your browser and store a token, with a long
+                        description that wraps
+  deploy [options]      upload a draft
+  releases              list and publish releases
+  help [command]        display help for command

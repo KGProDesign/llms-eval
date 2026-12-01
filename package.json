@@ -1,0 +1,25 @@
+{
+  "name": "llms-eval",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Check that an AI tool follows your docs without inventing commands.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "llms-eval": "./bin/llms-eval.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs",
+    "./read": "./src/read.mjs",
+    "./extract": "./src/extract.mjs",
+    "./score": "./src/score.mjs",
+    "./from-help": "./src/from-help.mjs",
+    "./cli": "./src/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,6 @@
+Usage: mycli releases publish [options] <id>
+
+make a release live
+
+Options:
+  -h, --help    display help for command

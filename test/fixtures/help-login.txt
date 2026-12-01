@@ -1,0 +1,7 @@
+Usage: mycli login [options]
+
+sign in
+
+Options:
+  --no-open        print the link instead of opening a browser
+  -h, --help       display help for command

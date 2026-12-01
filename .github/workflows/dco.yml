@@ -1,0 +1,33 @@
+# DCO check (charter C5): every commit in a pull request needs a Signed-off-by line (git commit -s).
+# Copied into each MIT repository as .github/workflows/dco.yml by scripts/public-sync.mjs, because GitHub never
+# inherits workflows from the org .github repository. No third-party action; checkout is pinned by commit SHA.
+name: DCO
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  dco:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check Signed-off-by on every commit
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          missing=0
+          for c in $(git log --no-merges --format=%H "$BASE..$HEAD"); do
+            if ! git log -1 --format=%B "$c" | grep -qE '^Signed-off-by: .+ <.+>$'; then
+              echo "::error::commit $c has no Signed-off-by line (use git commit -s, see CONTRIBUTING.md)"
+              missing=1
+            fi
+          done
+          exit $missing

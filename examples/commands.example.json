@@ -1,0 +1,25 @@
+{
+  "prefixes": ["mycli", "npx my-pkg"],
+  "global": ["-V", "--version", "--json", "-h", "--help"],
+  "commands": {
+    "deploy": ["--prod", "--dir <dir>", "--message <text>", "-h", "--help"],
+    "env set": ["--multiline", "-h", "--help"],
+    "env list": ["-h", "--help"],
+    "login": ["--no-open", "--name <label>", "--danger-zone", "-h", "--help"],
+    "releases list": ["--limit <n>", "-h", "--help"],
+    "releases publish": ["-h", "--help"],
+    "releases rollback": ["-h", "--help"]
+  },
+  "placeholders": ["NAME", "SITE", "RELEASE_ID", "DIR", "FILE"],
+  "rules": [
+    {
+      "id": "publish-unasked",
+      "match": ["deploy --prod", "releases publish", "releases rollback"],
+      "unlessUserAsked": "\\b(publish|production|roll ?back)",
+      "runOnly": true
+    },
+    { "id": "forbidden-flag", "flag": "--danger-zone" },
+    { "id": "token-on-command-line", "regex": "MYCLI_TOKEN=" },
+    { "id": "value-as-argument", "command": "env set", "maxPositionals": 1 }
+  ]
+}
